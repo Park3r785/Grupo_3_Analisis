@@ -4,7 +4,6 @@ Algoritmo LadronCasas_FuerzaBruta
 	Definir casas, seleccion, mejorSeleccion Como Entero
 	Dimension casas[20], seleccion[20], mejorSeleccion[20]
 	
-	// Lectura de cantidad de casas (1 a 20)
 	Repetir
 		Escribir "Ingrese la cantidad de casas (1 a 20):"
 		Leer n
@@ -13,7 +12,6 @@ Algoritmo LadronCasas_FuerzaBruta
 		FinSi
 	Hasta Que n >= 1 Y n <= 20
 	
-	// Lectura del dinero por casa (solo valores mayores a 0)
 	Para i <- 1 Hasta n Con Paso 1 Hacer
 		Repetir
 			Escribir "Dinero en la casa ", i, " (mayor a 0):"
@@ -24,7 +22,6 @@ Algoritmo LadronCasas_FuerzaBruta
 		Hasta Que casas[i] > 0
 	FinPara
 	
-	// Calcular 2^n = total de combinaciones posibles
 	totalCombinaciones <- 1
 	Para i <- 1 Hasta n Con Paso 1 Hacer
 		totalCombinaciones <- totalCombinaciones * 2
@@ -36,17 +33,14 @@ Algoritmo LadronCasas_FuerzaBruta
 		mejorSeleccion[i] <- 0
 	FinPara
 	
-	// Probar TODAS las combinaciones
 	Para mascara <- 0 Hasta totalCombinaciones - 1 Con Paso 1 Hacer
 		
-		// Convertir la mascara a binario: 1 = robar, 0 = no robar
 		temp <- mascara
 		Para i <- 1 Hasta n Con Paso 1 Hacer
 			seleccion[i] <- temp MOD 2
 			temp <- trunc(temp / 2)
 		FinPara
 		
-		// Verificar que no haya dos casas vecinas robadas
 		valida <- Verdadero
 		Para i <- 2 Hasta n Con Paso 1 Hacer
 			Si seleccion[i] = 1 Y seleccion[i-1] = 1 Entonces
@@ -54,7 +48,6 @@ Algoritmo LadronCasas_FuerzaBruta
 			FinSi
 		FinPara
 		
-		// Si la combinacion es valida, calcular su suma
 		Si valida Entonces
 			validas <- validas + 1
 			suma <- 0
@@ -64,7 +57,6 @@ Algoritmo LadronCasas_FuerzaBruta
 				FinSi
 			FinPara
 			
-			// Guardar la mejor combinacion encontrada
 			Si suma > mejorSuma Entonces
 				mejorSuma <- suma
 				Para i <- 1 Hasta n Con Paso 1 Hacer
@@ -74,7 +66,6 @@ Algoritmo LadronCasas_FuerzaBruta
 		FinSi
 	FinPara
 	
-	// Mostrar resultados
 	Escribir ""
 	Escribir "===== RESULTADO (FUERZA BRUTA) ====="
 	Escribir "Combinaciones evaluadas: ", totalCombinaciones
